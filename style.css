@@ -1,0 +1,550 @@
+/* Define variaveis globais de cor para facilitar a troca entre temas. */
+:root {
+    /* Guarda a cor de fundo padrao do tema escuro. */
+    --background-color: #000;
+    /* Guarda a cor de texto padrao do tema escuro. */
+    --text-color: #fff;
+    /* Guarda a cor de fundo dos cards no tema escuro. */
+    --card-background: rgba(255, 255, 255, 0.03);
+    /* Guarda a cor da borda dos elementos interativos no tema escuro. */
+    --border-color: rgba(255, 255, 255, 0.2);
+    /* Guarda a cor do botao no tema escuro. */
+    --button-background: #111;
+    /* Guarda a cor de destaque do toggle quando o tema estiver ativo. */
+    --toggle-accent: #e50914;
+    /* Guarda a cor da bolinha interna do toggle. */
+    --toggle-thumb: #fff;
+}
+
+/* Sobrescreve as variaveis quando o body estiver em modo claro. */
+body[data-theme="light"] {
+    /* Troca a cor de fundo para um tom claro. */
+    --background-color: #f5f5f5;
+    /* Troca a cor principal do texto para um tom escuro. */
+    --text-color: #111;
+    /* Deixa o fundo dos cards mais claro no tema light. */
+    --card-background: rgba(0, 0, 0, 0.04);
+    /* Ajusta a cor da borda para o tema claro. */
+    --border-color: rgba(0, 0, 0, 0.18);
+    /* Ajusta o fundo do botao para combinar com o tema claro. */
+    --button-background: #fff;
+    /* Ajusta a cor de destaque do toggle no tema claro. */
+    --toggle-accent: #111;
+    /* Mantem a bolinha interna branca para contraste. */
+    --toggle-thumb: #fff;
+}
+
+/* Seleciona todos os elementos da pagina para aplicar um reset visual. */
+* {
+    /* Remove as margens padrao de todos os elementos. */
+    margin: 0;
+    /* Remove os espacos internos padrao de todos os elementos. */
+    padding: 0;
+    /* Faz largura e altura considerarem padding e borda no calculo total. */
+    box-sizing: border-box;
+}
+
+/* Estiliza o corpo inteiro da pagina. */
+body {
+    /* Define a familia de fontes principal do site. */
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    /* Usa a cor de fundo definida pela variavel do tema ativo. */
+    background-color: var(--background-color);
+    /* Usa a cor de texto definida pela variavel do tema ativo. */
+    color: var(--text-color);
+    /* Garante que o body ocupe pelo menos toda a altura da tela. */
+    min-height: 100vh;
+    /* Ativa flexbox no body para facilitar o alinhamento do conteudo. */
+    display: flex;
+    /* Centraliza o conteudo horizontalmente. */
+    justify-content: center;
+    /* Centraliza o conteudo verticalmente. */
+    align-items: center;
+    /* Cria um espacamento interno ao redor do conteudo. */
+    padding: 20px;
+    /* Anima suavemente a troca de tema. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Estiliza a area principal que envolve titulo e perfis. */
+main {
+    /* Limita a largura maxima do bloco principal. */
+    max-width: 1000px;
+    /* Faz o bloco ocupar toda a largura disponivel ate o limite maximo. */
+    width: 100%;
+    /* Centraliza os textos dentro do bloco principal. */
+    text-align: center;
+}
+
+/* Estiliza a area do cabecalho. */
+header {
+    /* Permite posicionar o toggle em relacao ao cabecalho. */
+    position: relative;
+    /* Cria espaco abaixo do titulo. */
+    margin-bottom: 50px;
+    /* Cria espaco acima do titulo para o toggle nao ficar sobreposto. */
+    padding-top: 12px;
+}
+
+/* Estiliza a camada que segura o toggle no topo do cabecalho. */
+.header-actions {
+    /* Posiciona essa camada de forma absoluta dentro do cabecalho. */
+    position: absolute;
+    /* Encosta a camada no topo do cabecalho. */
+    top: 0;
+    /* Encosta a camada na direita do cabecalho. */
+    right: 0;
+}
+
+/* Estiliza o titulo principal da pagina. */
+h1 {
+    /* Define o tamanho grande do titulo. */
+    font-size: 3.5rem;
+    /* Define um peso de fonte mais leve que o negrito padrao. */
+    font-weight: 400;
+    /* Remove a margem inferior porque a barra superior ja controla esse espaco. */
+    margin-bottom: 0;
+    /* Aproxima levemente as letras para um visual mais elegante. */
+    letter-spacing: -0.02em;
+}
+
+/* Estiliza o botao responsavel por alternar entre dark e light mode. */
+.theme-toggle {
+    /* Define a aparencia de botao em linha flexivel. */
+    display: inline-flex;
+    /* Centraliza a trilha do toggle dentro do botao. */
+    align-items: center;
+    /* Centraliza horizontalmente o conteudo do botao. */
+    justify-content: center;
+    /* Define um fundo transparente para parecer apenas um controle visual. */
+    background-color: transparent;
+    /* Cria uma borda sutil para destacar o botao. */
+    border: none;
+    /* Arredonda as bordas do botao. */
+    border-radius: 999px;
+    /* Adiciona um pequeno espacamento interno ao redor da trilha. */
+    padding: 4px;
+    /* Mostra a mao ao passar sobre o botao. */
+    cursor: pointer;
+    /* Mantem o toggle visivel acima de outros elementos, se necessario. */
+    z-index: 1;
+    /* Anima suavemente a interacao do controle. */
+    transition: transform 0.2s ease;
+}
+
+/* Estiliza o botao quando o mouse passa por cima. */
+.theme-toggle:hover {
+    /* Move o botao levemente para cima para dar feedback visual. */
+    transform: translateY(-1px);
+}
+
+/* Estiliza o botao quando recebe foco pelo teclado. */
+.theme-toggle:focus {
+    /* Adiciona um contorno visivel para acessibilidade. */
+    outline: 2px solid var(--text-color);
+    /* Afasta o contorno da borda do botao. */
+    outline-offset: 3px;
+}
+
+/* Estiliza a trilha externa do toggle. */
+.theme-toggle-track {
+    /* Define a largura da trilha. */
+    width: 56px;
+    /* Define a altura da trilha. */
+    height: 30px;
+    /* Organiza a bolinha interna com posicionamento relativo. */
+    position: relative;
+    /* Mostra a trilha como um bloco flexivel. */
+    display: inline-flex;
+    /* Alinha a bolinha verticalmente no centro. */
+    align-items: center;
+    /* Distribui melhor os icones internos dentro da trilha. */
+    justify-content: space-between;
+    /* Define o fundo base da trilha. */
+    background-color: var(--button-background);
+    /* Desenha a borda da trilha. */
+    border: 1px solid var(--border-color);
+    /* Arredonda a trilha para parecer um interruptor. */
+    border-radius: 999px;
+    /* Cria espacamento horizontal para os icones nao grudarem nas bordas. */
+    padding: 0 7px;
+    /* Anima as mudancas visuais da trilha durante a troca de tema. */
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Estiliza os icones que indicam os dois temas. */
+.theme-icon {
+    /* Mantem os icones acima do fundo da trilha. */
+    position: relative;
+    /* Garante que os icones fiquem acima da trilha e abaixo da bolinha. */
+    z-index: 1;
+    /* Define um tamanho confortavel para os icones. */
+    font-size: 0.85rem;
+    /* Impede selecao acidental dos emojis. */
+    user-select: none;
+    /* Anima pequenas mudancas de opacidade. */
+    transition: opacity 0.3s ease;
+}
+
+/* Mantem o icone de lua bem legivel no modo escuro. */
+.theme-icon-moon {
+    /* Deixa o icone da lua mais visivel no tema escuro. */
+    opacity: 1;
+}
+
+/* Deixa o icone de sol mais discreto no modo escuro. */
+.theme-icon-sun {
+    /* Reduz a opacidade do sol quando o tema claro nao esta ativo. */
+    opacity: 0.55;
+}
+
+/* Estiliza a bolinha interna do toggle. */
+.theme-toggle-thumb {
+    /* Define a largura da bolinha. */
+    width: 22px;
+    /* Define a altura da bolinha. */
+    height: 22px;
+    /* Posiciona a bolinha de forma absoluta dentro da trilha. */
+    position: absolute;
+    /* Encosta a bolinha no lado esquerdo no estado inicial. */
+    left: 3px;
+    /* Define a cor da bolinha. */
+    background-color: var(--toggle-thumb);
+    /* Deixa a bolinha totalmente redonda. */
+    border-radius: 50%;
+    /* Adiciona uma pequena sombra para destacar a bolinha. */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    /* Anima o deslocamento da bolinha e as mudancas visuais. */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Ajusta a trilha quando o modo claro estiver ativo. */
+body[data-theme="light"] .theme-toggle-track {
+    /* Aplica uma cor de destaque mais forte para indicar o estado ligado. */
+    background-color: var(--toggle-accent);
+    /* Mantem a borda coerente com o destaque. */
+    border-color: var(--toggle-accent);
+}
+
+/* Move a bolinha para a direita quando o modo claro estiver ativo. */
+body[data-theme="light"] .theme-toggle-thumb {
+    /* Desliza a bolinha para o lado direito da trilha. */
+    transform: translateX(26px);
+}
+
+/* Ajusta a visibilidade dos icones quando o modo claro estiver ativo. */
+body[data-theme="light"] .theme-icon-moon {
+    /* Deixa a lua mais discreta quando o modo claro estiver ligado. */
+    opacity: 0.55;
+}
+
+/* Ajusta a visibilidade do sol quando o modo claro estiver ativo. */
+body[data-theme="light"] .theme-icon-sun {
+    /* Destaca o icone do sol quando o modo claro estiver ligado. */
+    opacity: 1;
+}
+
+/* Estiliza a secao que contem a lista de perfis. */
+.profiles {
+    /* Ativa flexbox para facilitar o posicionamento da lista. */
+    display: flex;
+    /* Centraliza a lista de perfis na horizontal. */
+    justify-content: center;
+    /* Faz a secao ocupar toda a largura disponivel. */
+    width: 100%;
+    /* Centraliza a propria secao dentro do layout. */
+    margin: 0 auto;
+}
+
+/* Estiliza a lista que agrupa todos os perfis. */
+.profiles ul {
+    /* Coloca os itens em flexbox para organizar lado a lado. */
+    display: flex;
+    /* Mantem os itens em linha horizontal. */
+    flex-direction: row;
+    /* Permite quebrar para a linha de baixo quando faltar espaco. */
+    flex-wrap: wrap;
+    /* Centraliza os itens da lista. */
+    justify-content: center;
+    /* Define o espaco entre os perfis. */
+    gap: 20px;
+    /* Remove os marcadores padrao da lista. */
+    list-style: none;
+    /* Remove margem padrao da lista. */
+    margin: 0;
+    /* Remove padding padrao da lista. */
+    padding: 0;
+    /* Faz a lista ocupar toda a largura da secao. */
+    width: 100%;
+}
+
+/* Estiliza cada item da lista de perfis. */
+.profiles li {
+    /* Ativa flexbox para facilitar o alinhamento interno do card. */
+    display: flex;
+}
+
+/* Estiliza o link que envolve um card de perfil. */
+.profile-link {
+    /* Faz o link se comportar como bloco flexivel para nao quebrar o alinhamento. */
+    display: flex;
+    /* Remove o sublinhado padrao dos links. */
+    text-decoration: none;
+    /* Mantem a cor herdada do tema atual. */
+    color: inherit;
+}
+
+/* Estiliza o foco do link quando ele recebe navegacao por teclado. */
+.profile-link:focus {
+    /* Remove o contorno padrao do navegador porque o card ja recebe destaque visual. */
+    outline: none;
+}
+
+/* Aplica destaque no card quando o link recebe foco. */
+.profile-link:focus .profile {
+    /* Adiciona um contorno visivel para acessibilidade. */
+    outline: 2px solid var(--text-color);
+    /* Afasta o contorno da borda do card. */
+    outline-offset: 4px;
+}
+
+/* Estiliza cada card de perfil. */
+.profile {
+    /* Ativa flexbox para organizar imagem e texto. */
+    display: flex;
+    /* Coloca imagem e nome em coluna. */
+    flex-direction: column;
+    /* Centraliza os elementos internos horizontalmente. */
+    align-items: center;
+    /* Mostra a mao ao passar sobre o perfil. */
+    cursor: pointer;
+    /* Cria uma animacao suave para escala e opacidade. */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    /* Adiciona espaco interno ao redor do conteudo do card. */
+    padding: 20px;
+    /* Arredonda as bordas do card. */
+    border-radius: 8px;
+    /* Permite futuros ajustes com posicionamento relativo. */
+    position: relative;
+    /* Aplica um fundo sutil ao card de acordo com o tema ativo. */
+    background-color: var(--card-background);
+    /* Adiciona uma borda suave para destacar o card. */
+    border: 1px solid var(--border-color);
+    /* Anima mudancas de tema no card. */
+    transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Estiliza o card quando o mouse passa por cima. */
+.profile:hover {
+    /* Aumenta um pouco o card ao passar o mouse. */
+    transform: scale(1.05);
+    /* Deixa o card um pouco mais transparente no hover. */
+    opacity: 0.8;
+}
+
+/* Estiliza o card quando recebe foco pelo teclado. */
+.profile:focus {
+    /* Adiciona um contorno branco para acessibilidade. */
+    outline: 2px solid #fff;
+    /* Afasta o contorno da borda do elemento. */
+    outline-offset: 4px;
+}
+
+/* Estiliza as imagens dos perfis. */
+.profile img {
+    /* Define a largura padrao da imagem. */
+    width: 160px;
+    /* Define a altura padrao da imagem. */
+    height: 160px;
+    /* Faz a imagem preencher o espaco sem distorcer. */
+    object-fit: cover;
+    /* Arredonda os cantos da imagem. */
+    border-radius: 8px;
+    /* Cria espaco abaixo da imagem antes do nome. */
+    margin-bottom: 15px;
+    /* Aplica uma sombra suave para destacar a imagem. */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    /* Anima suavemente a sombra no hover. */
+    transition: box-shadow 0.3s ease;
+}
+
+/* Estiliza a imagem quando o card recebe hover. */
+.profile:hover img {
+    /* Intensifica a sombra para destacar mais a imagem. */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.7);
+}
+
+/* Estiliza os nomes dos perfis. */
+.profile p {
+    /* Define o tamanho do texto do nome. */
+    font-size: 1.2rem;
+    /* Define um peso de fonte mais leve. */
+    font-weight: 300;
+    /* Centraliza o texto do nome. */
+    text-align: center;
+    /* Remove margens padrao do paragrafo. */
+    margin: 0;
+}
+
+/* Ajustes para telas muito grandes, como TVs. */
+@media (min-width: 2000px) {
+    /* Ajusta o body em telas grandes. */
+    body {
+        /* Aumenta o espacamento interno geral. */
+        padding: 40px;
+    }
+
+    /* Ajusta o titulo em telas grandes. */
+    h1 {
+        /* Aumenta o tamanho do titulo. */
+        font-size: 4.5rem;
+    }
+
+    /* Ajusta o espacamento da lista em telas grandes. */
+    .profiles ul {
+        /* Aumenta a distancia entre os perfis. */
+        gap: 30px;
+    }
+
+    /* Ajusta o tamanho das imagens em telas grandes. */
+    .profile img {
+        /* Aumenta a largura da imagem. */
+        width: 220px;
+        /* Aumenta a altura da imagem. */
+        height: 220px;
+    }
+}
+
+/* Ajustes para desktops grandes e notebooks. */
+@media (min-width: 1200px) and (max-width: 1999px) {
+    /* Ajusta o titulo nessa faixa de tela. */
+    h1 {
+        /* Aumenta um pouco o titulo. */
+        font-size: 3.8rem;
+    }
+
+    /* Ajusta as imagens nessa faixa de tela. */
+    .profile img {
+        /* Define uma largura maior para as imagens. */
+        width: 170px;
+        /* Define uma altura maior para as imagens. */
+        height: 170px;
+    }
+}
+
+/* Ajustes para tablets em geral. */
+@media (max-width: 1024px) {
+    /* Ajusta a lista de perfis em tablets. */
+    .profiles ul {
+        /* Reduz um pouco o espaco entre os perfis. */
+        gap: 18px;
+    }
+
+    /* Ajusta as imagens em tablets. */
+    .profile img {
+        /* Reduz a largura da imagem. */
+        width: 140px;
+        /* Reduz a altura da imagem. */
+        height: 140px;
+    }
+}
+
+/* Ajustes para tablets menores e pequenos desktops. */
+@media (max-width: 768px) {
+    /* Ajusta o titulo nessa faixa de tela. */
+    h1 {
+        /* Reduz o tamanho do titulo para caber melhor. */
+        font-size: 2.3rem;
+    }
+
+    /* Ajusta a lista de perfis nessa faixa. */
+    .profiles ul {
+        /* Reduz mais um pouco o espaco entre os perfis. */
+        gap: 16px;
+    }
+
+    /* Ajusta as imagens nessa faixa. */
+    .profile img {
+        /* Reduz a largura da imagem. */
+        width: 110px;
+        /* Reduz a altura da imagem. */
+        height: 110px;
+    }
+
+    /* Ajusta o texto dos nomes nessa faixa. */
+    .profile p {
+        /* Diminui o tamanho da fonte para caber melhor. */
+        font-size: 0.95rem;
+    }
+}
+
+/* Ajustes especificos para celulares. */
+@media (max-width: 480px) {
+    /* Ajusta o body em telas pequenas. */
+    body {
+        /* Reduz o espacamento interno externo da pagina. */
+        padding: 12px;
+    }
+
+    /* Ajusta o titulo em celulares. */
+    h1 {
+        /* Reduz o tamanho do titulo para nao ocupar tanto espaco. */
+        font-size: 1.8rem;
+    }
+
+    /* Ajusta a posicao do controle em celulares. */
+    .header-actions {
+        /* Mantem o toggle visivel no canto direito com menos distancia. */
+        right: 4px;
+    }
+
+    /* Ajusta a lista de perfis em celulares. */
+    .profiles ul {
+        /* Mantem os itens em linha horizontal. */
+        flex-direction: row;
+        /* Permite quebra para uma nova linha quando necessario. */
+        flex-wrap: wrap;
+        /* Centraliza os perfis no espaco disponivel. */
+        justify-content: center;
+        /* Faz a lista ocupar so o espaco necessario para os dois cards por linha. */
+        width: fit-content;
+        /* Define apenas a distancia horizontal entre as duas colunas. */
+        column-gap: 4px;
+        /* Define apenas a distancia vertical entre a linha de cima e a de baixo. */
+        row-gap: 12px;
+    }
+
+    /* Ajusta cada item da lista em celulares. */
+    .profiles li {
+        /* Define uma largura fixa para cada coluna, deixando os perfis mais proximos entre si. */
+        flex: 0 0 116px;
+        /* Centraliza o card dentro do item da lista. */
+        justify-content: center;
+    }
+
+    /* Ajusta o card em celulares. */
+    .profile {
+        /* Faz o card ocupar toda a largura do item da lista. */
+        width: 100%;
+        /* Reduz o padding para aproveitar melhor o espaco. */
+        padding: 12px 8px;
+    }
+
+    /* Ajusta as imagens em celulares. */
+    .profile img {
+        /* Reduz a largura da imagem para caber melhor. */
+        width: 90px;
+        /* Reduz a altura da imagem para caber melhor. */
+        height: 90px;
+    }
+
+    /* Ajusta os nomes em celulares. */
+    .profile p {
+        /* Mantem o texto pequeno e legivel. */
+        font-size: 0.95rem;
+        /* Define a altura de cada linha do texto. */
+        line-height: 1.2;
+        /* Reserva espaco para duas linhas, deixando os cards mais alinhados. */
+        min-height: 2.4em;
+    }
+}

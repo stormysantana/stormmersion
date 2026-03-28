@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Define que o documento usa HTML5. -->
+<html lang="pt-BR">
+<!-- Abre o documento HTML e define o idioma como portugues do Brasil. -->
+<head>
+    <!-- Define a codificacao de caracteres para suportar acentos. -->
+    <meta charset="UTF-8">
+    <!-- Faz a pagina se ajustar corretamente em telas menores. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define o titulo que aparece na aba do navegador. -->
+    <title>Netflix Clone</title>
+    <!-- Conecta a pagina ao arquivo principal de estilos do catalogo. -->
+    <link rel="stylesheet" href="catalogo.css">
+    <!-- Carrega os icones do Font Awesome usados nos botoes e na barra superior. -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Carrega a fonte Roboto usada no layout do catalogo. -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<!-- Fecha a area de configuracoes da pagina. -->
+<body>
+    <!-- Abre a area visivel da pagina. -->
+    <header class="navbar" id="navbar">
+        <!-- Cria a barra superior fixa da pagina. -->
+        <div class="navbar-left">
+            <!-- Agrupa logo e menu principal do lado esquerdo. -->
+            <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix">
+            <!-- Exibe a logo da Netflix. -->
+            <nav>
+                <!-- Cria a navegacao principal do catalogo. -->
+                <ul class="nav-links">
+                    <!-- Lista os links do menu. -->
+                    <li><a href="https://www.alura.com.br/" class="active">Início</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Séries</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Filmes</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Jogos</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Bombando</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Minha lista</a></li>
+                    <!-- Link do menu principal. -->
+                    <li><a href="https://www.alura.com.br/">Melhores da Alura</a></li>
+                    <!-- Link do menu principal. -->
+                </ul>
+                <!-- Fecha a lista do menu. -->
+            </nav>
+            <!-- Fecha a navegacao principal. -->
+        </div>
+        <!-- Fecha o grupo esquerdo da navbar. -->
+        <div class="navbar-right">
+            <!-- Agrupa os controles do lado direito da barra. -->
+            <i class="fas fa-search icon"></i>
+            <!-- Exibe o icone de busca. -->
+            <a href="../index.html" class="kids-link">Seu nome</a>
+            <!-- Mostra o nome do perfil ativo e permite voltar para a tela de perfis. -->
+            <div class="nav-notification">
+                <!-- Agrupa o sino e o badge de notificacoes. -->
+                <i class="fas fa-bell icon"></i>
+                <!-- Exibe o icone de notificacao. -->
+                <span class="notification-badge">42</span>
+                <!-- Exibe a quantidade de notificacoes. -->
+            </div>
+            <!-- Fecha a area de notificacoes. -->
+            <a href="../index.html" class="profile-menu">
+                <!-- Cria o link do menu de perfil para voltar a pagina inicial. -->
+                <img class="profile-icon" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Perfil ativo">
+                <!-- Exibe a imagem do perfil ativo. -->
+                <i class="fas fa-caret-down icon profile-menu-caret"></i>
+                <!-- Exibe a seta do menu de perfil. -->
+            </a>
+            <!-- Fecha o link do perfil. -->
+        </div>
+        <!-- Fecha o grupo direito da navbar. -->
+    </header>
+    <!-- Fecha a barra superior da pagina. -->
+
+    <main class="sliders-container" id="main-content">
+        <!-- O JavaScript preenche esta area com as fileiras de filmes. -->
+    </main>
+    <!-- Fecha a area principal que recebera os carrosseis. -->
+
+    <footer>
+        <!-- Cria o rodape da pagina. -->
+        <div class="footer-content">
+            <!-- Centraliza e limita a largura do conteudo do rodape. -->
+            <a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">
+                <!-- Cria um link externo seguro para a Alura. -->
+                <p>Imersão Alura AI</p>
+                <!-- Exibe o texto principal do rodape. -->
+            </a>
+            <!-- Fecha o link principal do rodape. -->
+            <ul class="footer-links">
+                <!-- Cria a grade de links do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Perguntas frequentes</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Centro de ajuda</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Conta</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Imprensa</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Relações com investidores</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Carreiras</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Formas de assistir</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Termos de uso</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Privacidade</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Preferências de cookies</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Informações corporativas</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Entre em contato</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Teste de velocidade</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Avisos legais</a></li>
+                <!-- Link do rodape. -->
+                <li><a href="https://www.alura.com.br/" target="_blank" rel="noopener noreferrer">Só na Netflix</a></li>
+                <!-- Link do rodape. -->
+            </ul>
+            <!-- Fecha a lista de links do rodape. -->
+        </div>
+        <!-- Fecha o conteudo do rodape. -->
+    </footer>
+    <!-- Fecha o rodape da pagina. -->
+
+    <script src="js/data.js" defer></script>
+    <!-- Carrega os dados das categorias antes dos demais scripts. -->
+    <script src="js/utils.js" defer></script>
+    <!-- Carrega as funcoes utilitarias compartilhadas. -->
+    <script src="js/components/Card.js" defer></script>
+    <!-- Carrega o componente responsavel por criar os cards. -->
+    <script src="js/components/Carousel.js" defer></script>
+    <!-- Carrega o componente responsavel por criar os carrosseis. -->
+    <script src="js/main.js" defer></script>
+    <!-- Executa o script principal que monta a pagina completa. -->
+</body>
+<!-- Fecha a area visivel da pagina. -->
+</html>
+<!-- Fecha o documento HTML. -->

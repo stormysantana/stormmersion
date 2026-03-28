@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Informa ao navegador que este documento usa HTML5. -->
+<html lang="pt-br">
+<!-- Abre o documento HTML e define o idioma principal como portugues do Brasil. -->
+<head>
+    <!-- Abre a area de configuracoes invisiveis da pagina. -->
+    <meta charset="UTF-8">
+    <!-- Define a codificacao para UTF-8, permitindo acentos e caracteres especiais. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz a largura da pagina acompanhar a largura do dispositivo em telas responsivas. -->
+    <title>Netflix</title>
+    <!-- Define o titulo que aparece na aba do navegador. -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Conecta este HTML ao arquivo de estilos CSS. -->
+</head>
+<!-- Fecha a area de configuracoes da pagina. -->
+<body>
+    <!-- Abre a area visivel da pagina. -->
+    <main>
+        <!-- Marca o conteudo principal da pagina. -->
+        <header>
+            <!-- Cria uma camada de apoio para posicionar o toggle no topo direito. -->
+            <div class="header-actions">
+                <!-- Cria o botao visual que alterna entre modo claro e escuro. -->
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar entre modo escuro e claro" aria-pressed="false">
+                    <!-- Cria a trilha externa do toggle. -->
+                    <span class="theme-toggle-track">
+                        <!-- Exibe um icone de lua para indicar o modo escuro. -->
+                        <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+                        <!-- Exibe um icone de sol para indicar o modo claro. -->
+                        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+                        <!-- Cria o circulo interno que desliza de um lado para o outro. -->
+                        <span class="theme-toggle-thumb"></span>
+                    </span>
+                    <!-- Fecha a trilha do toggle. -->
+                </button>
+                <!-- Fecha o botao de alternancia de tema. -->
+            </div>
+            <!-- Fecha a camada que segura o toggle no canto superior direito. -->
+            <h1>Quem está assistindo?</h1>
+            <!-- Exibe o titulo principal da pagina centralizado. -->
+        </header>
+        <!-- Fecha o cabecalho. -->
+        <section class="profiles" aria-label="Perfis de usuários">
+            <!-- Cria a secao que agrupa os perfis e adiciona um rotulo para acessibilidade. -->
+            <ul>
+                <!-- Inicia a lista de perfis. -->
+                <li>
+                    <!-- Primeiro item da lista de perfis. -->
+                    <a href="catalogo/catalogo.html?nome=Maomao%20G%C3%B3tica&amp;imagem=file:///C:/Users/EQOS/Documents/Imers%C3%A3o%20Alura/1%20-%20Aula%201/Netflix/assets/Goth%20Maomao%200.jpg" class="profile-link" aria-label="Perfil de Maomao Gótica" data-profile-name="Maomao Gótica" data-profile-image="assets/Goth Maomao 0.jpg">
+                        <!-- Cria um link para o perfil e envolve o card inteiro sem quebrar o layout. -->
+                        <article class="profile">
+                            <!-- Cria um card de perfil clicavel dentro do link. -->
+                            <img src="assets/Goth Maomao 0.jpg" alt="Ilustração feita pela IA Gemini, mostrando uma mulher jovem gótica, com cabelo colorido, muitos acessórios e um olhar sério, em um quarto sombrio com livros e pôsteres de bandas.">
+                            <!-- Mostra a imagem do primeiro perfil e descreve a imagem para acessibilidade. -->
+                            <p>Maomao<br>Gótica</p>
+                            <!-- Exibe o nome do primeiro perfil com quebra de linha entre as palavras. -->
+                        </article>
+                        <!-- Fecha o primeiro card de perfil. -->
+                    </a>
+                    <!-- Fecha o link do primeiro perfil. -->
+                </li>
+                <!-- Fecha o primeiro item da lista. -->
+                <li>
+                    <!-- Segundo item da lista de perfis. -->
+                    <a href="catalogo/catalogo.html?nome=Maomao%20Trevosa&amp;imagem=file:///C:/Users/EQOS/Documents/Imers%C3%A3o%20Alura/1%20-%20Aula%201/Netflix/assets/Goth%20Maomao%201.png" class="profile-link" aria-label="Perfil de Maomao Trevosa" data-profile-name="Maomao Trevosa" data-profile-image="assets/Goth Maomao 1.png">
+                        <!-- Cria um link para o segundo perfil e envolve o card inteiro. -->
+                        <article class="profile" role="button" tabindex="0">
+                            <!-- Cria o segundo card de perfil com foco por teclado. -->
+                            <img src="assets/Goth Maomao 1.png" alt="Ilustração feita pela IA Gemini, mostrando a personagem Maomao do anime Diários de uma Apotecária em estilo gótico em um cenário sombrio.">
+                            <!-- Mostra a imagem do segundo perfil e descreve a imagem para leitores de tela. -->
+                            <p>Maomao<br>Trevosa</p>
+                            <!-- Exibe o nome do segundo perfil com quebra de linha entre as palavras. -->
+                        </article>
+                        <!-- Fecha o segundo card de perfil. -->
+                    </a>
+                </li>
+                <!-- Fecha o segundo item da lista. -->
+                <li>
+                    <!-- Terceiro item da lista de perfis. -->
+                    <a href="catalogo/catalogo.html?nome=Maomao%20Dark&amp;imagem=file:///C:/Users/EQOS/Documents/Imers%C3%A3o%20Alura/1%20-%20Aula%201/Netflix/assets/Goth%20Maomao%202.png" class="profile-link" aria-label="Perfil de Maomao Dark" data-profile-name="Maomao Dark" data-profile-image="assets/Goth Maomao 2.png">
+                        <!-- Cria um link para o terceiro perfil e envolve o card inteiro. -->
+                        <article class="profile" role="button" tabindex="0">
+                            <!-- Cria o terceiro card de perfil com foco por teclado. -->
+                            <img src="assets/Goth Maomao 2.png" alt="Ilustração feita pela IA Gemini, mostrando a personagem Maomao do anime Diários de uma Apotecária em estilo gótico em um cenário sombrio.">
+                            <!-- Mostra a imagem do terceiro perfil e descreve a imagem para acessibilidade. -->
+                            <p>Maomao Dark</p>
+                            <!-- Exibe o nome do terceiro perfil. -->
+                        </article>
+                        <!-- Fecha o terceiro card de perfil. -->
+                    </a>
+                </li>
+                <!-- Fecha o terceiro item da lista. -->
+                <li>
+                    <!-- Quarto item da lista de perfis. -->
+                    <a href="catalogo/catalogo.html?nome=Maomao%20do%20Mal&amp;imagem=file:///C:/Users/EQOS/Documents/Imers%C3%A3o%20Alura/1%20-%20Aula%201/Netflix/assets/Goth%20Maomao%203.png" class="profile-link" aria-label="Perfil de Maomao do Mal" data-profile-name="Maomao do Mal" data-profile-image="assets/Goth Maomao 3.png">
+                        <!-- Cria um link para o quarto perfil e envolve o card inteiro. -->
+                        <article class="profile" role="button" tabindex="0">
+                            <!-- Cria o quarto card de perfil com foco por teclado. -->
+                            <img src="assets/Goth Maomao 3.png" alt="Ilustração feita pela IA Gemini, mostrando a personagem Maomao do anime Diários de uma Apotecária em estilo gótico em um cenário sombrio.">
+                            <!-- Mostra a imagem do quarto perfil e descreve a imagem para leitores de tela. -->
+                            <p>Maomao do Mal</p>
+                            <!-- Exibe o nome do quarto perfil. -->
+                        </article>
+                        <!-- Fecha o quarto card de perfil. -->
+                    </a>
+                </li>
+                <!-- Fecha o quarto item da lista. -->
+            </ul>
+            <!-- Fecha a lista de perfis. -->
+        </section>
+        <!-- Fecha a secao que contem os perfis. -->
+    </main>
+    <!-- Fecha a area principal da pagina. -->
+    <script src="script.js"></script>
+    <!-- Conecta o HTML ao arquivo JavaScript externo que controla o tema. -->
+    <script src="js/index.js"></script>
+</body>
+<!-- Fecha a area visivel da pagina. -->
+</html>
+<!-- Fecha o documento HTML. -->
